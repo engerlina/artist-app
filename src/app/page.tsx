@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import {
   ImageUpload,
   ImageCard,
+  ImageModal,
   SettingsPanel,
   ProcessingModeSelector,
   PromptEditor,
@@ -29,6 +30,7 @@ export default function Home() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [showPromptEditor, setShowPromptEditor] = useState(false);
   const [editingPromptId, setEditingPromptId] = useState<number | null>(null);
+  const [selectedImage, setSelectedImage] = useState<GeneratedImage | null>(null);
   const [generatedImages, setGeneratedImages] = useState<GeneratedImage[]>(
     DEFAULT_PROMPTS.map((p) => ({
       id: p.id,
@@ -336,6 +338,7 @@ export default function Home() {
                   image={image}
                   onRerun={handleRerun}
                   onEditPrompt={handleEditPrompt}
+                  onImageClick={setSelectedImage}
                   isProcessing={isProcessing}
                 />
               ))}
@@ -355,6 +358,15 @@ export default function Home() {
             setEditingPromptId(null);
           }}
           editingPromptId={editingPromptId}
+        />
+      )}
+
+      {/* Image Viewer Modal */}
+      {selectedImage && selectedImage.imageData && (
+        <ImageModal
+          imageData={selectedImage.imageData}
+          title={selectedImage.name}
+          onClose={() => setSelectedImage(null)}
         />
       )}
     </main>

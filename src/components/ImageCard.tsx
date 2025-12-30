@@ -6,10 +6,11 @@ interface ImageCardProps {
   image: GeneratedImage;
   onRerun: (id: number) => void;
   onEditPrompt: (id: number) => void;
+  onImageClick: (image: GeneratedImage) => void;
   isProcessing: boolean;
 }
 
-export function ImageCard({ image, onRerun, onEditPrompt, isProcessing }: ImageCardProps) {
+export function ImageCard({ image, onRerun, onEditPrompt, onImageClick, isProcessing }: ImageCardProps) {
   const handleDownload = () => {
     if (!image.imageData) return;
 
@@ -61,7 +62,7 @@ export function ImageCard({ image, onRerun, onEditPrompt, isProcessing }: ImageC
       </div>
 
       {/* Image area */}
-      <div className="aspect-square relative bg-[var(--background)]">
+      <div className="aspect-square relative bg-[var(--background)]" onClick={() => image.imageData && !image.isLoading && onImageClick(image)} style={{ cursor: image.imageData && !image.isLoading ? "pointer" : "default" }}>
         {image.isLoading ? (
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="flex flex-col items-center gap-3">
