@@ -9,6 +9,11 @@ interface ProcessingModeSelectorProps {
 
 const MODES: { value: ProcessingMode; label: string; description: string }[] = [
   {
+    value: 'sequential-ref',
+    label: 'Sequential + Ref',
+    description: 'Reference + previous output to each prompt',
+  },
+  {
     value: 'sequential',
     label: 'Sequential',
     description: 'Each output feeds into the next prompt',
@@ -17,11 +22,6 @@ const MODES: { value: ProcessingMode; label: string; description: string }[] = [
     value: 'parallel',
     label: 'Parallel',
     description: 'Reference image sent to all prompts',
-  },
-  {
-    value: 'sequential-ref',
-    label: 'Sequential + Ref',
-    description: 'Reference + previous output to each prompt',
   },
 ];
 

@@ -12,12 +12,12 @@ export async function POST(request: NextRequest) {
       previousOutput,
       previousMimeType,
       includeReference,
+      colorPrompt,
+      colorReference,
+      colorReferenceMimeType,
+      colorPalette,
       settings,
-    } = body as GenerateImageParams & {
-      previousOutput?: string;
-      previousMimeType?: string;
-      includeReference?: boolean;
-    };
+    } = body as GenerateImageParams;
 
     if (!prompt || !inputImage || !inputMimeType) {
       return NextResponse.json(
@@ -33,6 +33,10 @@ export async function POST(request: NextRequest) {
       previousOutput,
       previousMimeType,
       includeReference,
+      colorPrompt,
+      colorReference,
+      colorReferenceMimeType,
+      colorPalette,
       settings,
     });
 

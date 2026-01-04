@@ -1,6 +1,6 @@
 'use client';
 
-import { Settings, ASPECT_RATIOS, IMAGE_SIZES, AspectRatio } from '@/types';
+import { Settings, ASPECT_RATIOS, IMAGE_SIZES, IMAGE_MODELS, AspectRatio, ImageModel } from '@/types';
 
 interface SettingsPanelProps {
   settings: Settings;
@@ -12,6 +12,25 @@ export function SettingsPanel({ settings, onSettingsChange, onOpenPromptEditor }
   return (
     <div className="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-4">
       <h2 className="font-semibold text-lg">Settings</h2>
+
+      {/* Model Selection */}
+      <div>
+        <label className="block text-sm font-medium mb-2">Model</label>
+        <select
+          value={settings.model}
+          onChange={(e) => onSettingsChange({ ...settings, model: e.target.value as ImageModel })}
+          className="w-full py-2 px-3 text-sm rounded-md border border-[var(--border)] bg-[var(--background)] focus:outline-none focus:border-[var(--primary)]"
+        >
+          {IMAGE_MODELS.map((model) => (
+            <option key={model.id} value={model.id}>
+              {model.name}
+            </option>
+          ))}
+        </select>
+        <p className="text-xs text-[var(--muted)] mt-1">
+          {IMAGE_MODELS.find(m => m.id === settings.model)?.description}
+        </p>
+      </div>
 
       {/* Resolution */}
       <div>
@@ -33,6 +52,11 @@ export function SettingsPanel({ settings, onSettingsChange, onOpenPromptEditor }
             </button>
           ))}
         </div>
+        {settings.resolution !== '1K' && (
+          <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">
+            2K/4K only supported on Gemini 3 Pro Image
+          </p>
+        )}
       </div>
 
       {/* Aspect Ratio */}
@@ -45,7 +69,7 @@ export function SettingsPanel({ settings, onSettingsChange, onOpenPromptEditor }
         >
           {ASPECT_RATIOS.map((ratio) => (
             <option key={ratio} value={ratio}>
-              {ratio}
+              {ratio === 'auto' ? 'Auto (match image)' : ratio}
             </option>
           ))}
         </select>
@@ -69,6 +93,21 @@ export function SettingsPanel({ settings, onSettingsChange, onOpenPromptEditor }
           <span>Precise</span>
           <span>Creative</span>
         </div>
+      </div>
+
+      {/* Color Prompt */}
+      <div>
+        <label className="block text-sm font-medium mb-2">Color Guidance</label>
+        <textarea
+          value={settings.colorPrompt}
+          onChange={(e) => onSettingsChange({ ...settings, colorPrompt: e.target.value })}
+          placeholder="e.g., Warm sunset tones, muted earth colors, cool blue shadows..."
+          className="w-full py-2 px-3 text-sm rounded-md border border-[var(--border)] bg-[var(--background)] focus:outline-none focus:border-[var(--primary)] resize-none"
+          rows={2}
+        />
+        <p className="text-xs text-[var(--muted)] mt-1">
+          Optional color direction for all stages
+        </p>
       </div>
 
       {/* Edit Prompts Button */}

@@ -4,3 +4,7 @@ export { ImageModal } from './ImageModal';
 export { SettingsPanel } from './SettingsPanel';
 export { ProcessingModeSelector } from './ProcessingModeSelector';
 export { PromptEditor } from './PromptEditor';
+export { ColorPalettePanel } from './ColorPalettePanel';
+export { StyleTransferPanel } from './StyleTransferPanel';
+export { PresetSelector } from './PresetSelector';
+export { PresetManager } from './PresetManager';

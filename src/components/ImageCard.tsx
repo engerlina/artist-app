@@ -4,13 +4,14 @@ import { GeneratedImage } from '@/types';
 
 interface ImageCardProps {
   image: GeneratedImage;
+  stageNumber: number;
   onRerun: (id: number) => void;
   onEditPrompt: (id: number) => void;
   onImageClick: (image: GeneratedImage) => void;
   isProcessing: boolean;
 }
 
-export function ImageCard({ image, onRerun, onEditPrompt, onImageClick, isProcessing }: ImageCardProps) {
+export function ImageCard({ image, stageNumber, onRerun, onEditPrompt, onImageClick, isProcessing }: ImageCardProps) {
   const handleDownload = () => {
     if (!image.imageData) return;
 
@@ -26,7 +27,7 @@ export function ImageCard({ image, onRerun, onEditPrompt, onImageClick, isProces
       <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
         <div>
           <h3 className="font-medium text-sm">{image.name}</h3>
-          <span className="text-xs text-[var(--muted)]">Stage {image.id}</span>
+          <span className="text-xs text-[var(--muted)]">Stage {stageNumber}</span>
         </div>
         <div className="flex items-center gap-2">
           <button

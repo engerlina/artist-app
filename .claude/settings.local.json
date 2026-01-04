@@ -152,7 +152,8 @@
       "Read(*)",
       "Write(*)",
       "Edit(*)",
-      "MultiEdit(*)"
+      "MultiEdit(*)",
+      "Bash(npm run build:*)"
     ],
     "deny": [
       "Bash(rm -rf /)",
